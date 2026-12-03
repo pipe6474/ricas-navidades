@@ -371,6 +371,7 @@
     .puerta.hoy::before { animation: none; }
   }
 </style>
+<script>window.VERSION="cd138a89eda4";</script>
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
@@ -846,6 +847,30 @@
     this.classList.toggle("activo", sonando);
     if (sonando) aviso("Sonido de chimenea encendido 🔥");
   });
+
+
+  /* ---------- buscar versión nueva (para la app en la pantalla de inicio) ---------- */
+  function buscarActualizacion() {
+    if (!window.VERSION || document.hidden) return;
+    fetch("version.txt?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (v) {
+        v = v && v.trim();
+        if (!v || v === window.VERSION) return;
+        if (!modal.hidden) { setTimeout(buscarActualizacion, 15000); return; }
+        var ultimo = 0;
+        try { ultimo = +sessionStorage.getItem("adviento-recarga") || 0; } catch (e) {}
+        if (Date.now() - ultimo < 60000) return;
+        try { sessionStorage.setItem("adviento-recarga", Date.now()); } catch (e) {}
+        location.replace(location.pathname + "?u=" + Date.now());
+      })
+      .catch(function () {});
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) buscarActualizacion(); });
+  addEventListener("pageshow", buscarActualizacion);
+  addEventListener("focus", buscarActualizacion);
+  setInterval(buscarActualizacion, 3 * 60000);
+  setTimeout(buscarActualizacion, 1500);
 
   /* ---------- inicio ---------- */
   document.getElementById("para").textContent = C.para;
