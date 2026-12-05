@@ -442,7 +442,7 @@
     .puerta.hoy::before { animation: none; }
   }
 </style>
-<script>window.VERSION="f81802446b0c";</script>
+<script>window.VERSION="441bd685d5fd";</script>
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
@@ -742,7 +742,7 @@
           '<div class="revelado" id="revelado">' + cuerpo + "</div>";
       }
     } else if (info.tipo === "galleta") {
-      var rota = leer("galleta-" + dia, false);
+      var rota = false;
       html += '<h2 id="modal-titulo">' + esc(titulo || "Tu fortuna de hoy") + "</h2>";
       html += '<p class="pista" id="galleta-pista">' + (rota ? "" : "Toca la galleta para romperla 🥠") + "</p>";
       html += '<div class="galleta' + (rota ? " rota" : "") + '" id="galleta" role="button" tabindex="0" aria-label="Romper la galleta de la fortuna">' + SVG_GALLETA +
@@ -821,7 +821,6 @@
         if (golpes < 3) { chispas(cx, cy, 7, MIGAS); pista.textContent = golpes === 1 ? "¡Otra vez! 🥠" : "¡Una más!"; return; }
         g.classList.add("rota"); pista.textContent = "";
         chispas(cx, cy, 34, MIGAS);
-        guardar("galleta-" + dia, true);
         setTimeout(function () {
           var pr = document.getElementById("galleta-premio");
           if (pr) { pr.classList.add("visible"); chispas(innerWidth / 2, innerHeight * .55, 36); }
