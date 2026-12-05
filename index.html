@@ -442,7 +442,7 @@
     .puerta.hoy::before { animation: none; }
   }
 </style>
-<script>window.VERSION="80330a899602";</script>
+<script>window.VERSION="f81802446b0c";</script>
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
@@ -718,7 +718,7 @@
     var titulo = info.titulo || "";
 
     if (info.tipo === "foto") {
-      var inicioFoto = html.length, conCamara = !!(info.camara && info.fotos && !leer("camara-" + dia, false));
+      var inicioFoto = html.length, conCamara = !!(info.camara && info.fotos);
       if (titulo) html += '<h2 id="modal-titulo"' + (titulo.length > 40 ? ' class="largo"' : "") + ">" + esc(titulo) + "</h2>";
       if (info.fotos && info.fotos.length) {
         html += '<div class="dos-fotos" id="dos-fotos">' + info.fotos.map(function (f, k) {
@@ -793,7 +793,6 @@
           fin = 7600;
         }
         setTimeout(function () {
-          guardar("camara-" + dia, true);
           escena.classList.add("fuera");
           setTimeout(function () {
             escena.remove(); if (pista) pista.remove();
