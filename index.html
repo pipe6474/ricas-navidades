@@ -507,7 +507,7 @@
     .puerta.hoy::before { animation: none; }
   }
 </style>
-<script>window.VERSION="92a8bd25abd7";</script>
+<script>window.VERSION="b011c890f769";</script>
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
@@ -826,6 +826,10 @@
 
   function mostrar(dia) {
     var info = C.dias[dia] || { tipo: "mensaje", texto: "" };
+    if (info.tipo === "mensaje" && /^\(Pendiente\)/.test(info.texto || "")) {
+      info = { tipo: "mensaje", titulo: "Los duendes siguen trabajando 🧝",
+               texto: "Tu sorpresa de hoy todavía la están envolviendo en el taller de Santa…\nVuelve en un ratito, que vale la pena esperar 🎁" };
+    }
     var html = '<p class="fecha">' + (dia === 25 ? "25 de diciembre · Navidad" : dia + " de diciembre") + "</p>";
     var titulo = info.titulo || "";
 
