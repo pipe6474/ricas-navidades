@@ -534,7 +534,7 @@
     .puerta.hoy::before { animation: none; }
   }
 </style>
-<script>window.VERSION="f763cc0b26cc";</script>
+<script>window.VERSION="24a737c47c34";</script>
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
@@ -1109,7 +1109,7 @@
         if (hecho) return;
         var d = cx2.getImageData(0, 0, cv.width, cv.height).data, vacio = 0, tot = 0;
         for (var i = 3; i < d.length; i += 4 * 40) { tot++; if (d[i] < 40) vacio++; }
-        if (vacio / tot > .55) terminar();
+        if (vacio / tot > .9) terminar();
       };
       var terminar = function () {
         hecho = true; rsp.classList.add("listo");
