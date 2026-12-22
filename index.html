@@ -888,7 +888,7 @@
     .puerta.hoy::before { animation: none; }
   }
 </style>
-<script>window.VERSION="4730e8077bb0";</script>
+<script>window.VERSION="d7187edd9ec6";</script>
 </head>
 <body>
 <div class="fondo" aria-hidden="true">
@@ -2497,15 +2497,15 @@
         }
       });
     }
-    var pin = document.getElementById("pinata");
-    if (pin) {
-      var mcn = document.getElementById("modal-contenido"), gira = document.getElementById("pin-gira"), picos = [].slice.call(pin.querySelectorAll(".pico"));
+    var pinataEl = document.getElementById("pinata");
+    if (pinataEl) {
+      var mcn = document.getElementById("modal-contenido"), gira = document.getElementById("pin-gira"), picos = [].slice.call(pinataEl.querySelectorAll(".pico"));
       var calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
       var angP = 0, velP = calma ? 0 : 34, golpesP = 0, ultimoP = 0, antesP = 0, rota = false, turnoGrito = 0;
       var GRITOS = ["¡Dale!", "¡Pum!", "¡Más fuerte!", "¡Eso, rata!", "¡Ya casi!", "¡Una más!", "¡La última!"], DULCES = ["🍬", "🍭", "🍫", "🍊", "🥜", "🍬", "🍭", "💝"];
       mcn.classList.add("esperando");
       var mecer = function (t) {
-        if (!pin.isConnected || rota) return;
+        if (!pinataEl.isConnected || rota) return;
         var dt = Math.min(.04, (t - (antesP || t)) / 1000); antesP = t;
         velP += (-angP * 5.5 - velP * (Math.abs(angP) > 13 ? .9 : 0)) * dt; angP += velP * dt;
         gira.setAttribute("transform", "rotate(" + angP.toFixed(2) + " 150 -40)");
@@ -2518,8 +2518,8 @@
         setTimeout(function () { if (n === turnoGrito) g.textContent = ""; }, 850);
       };
       var tiraDulce = function (x, y, i, n) {
-        var d = document.createElement("span"), w = pin.clientWidth, alto = pin.clientHeight;
-        d.className = "dulce"; d.textContent = DULCES[i % DULCES.length]; pin.appendChild(d);
+        var d = document.createElement("span"), w = pinataEl.clientWidth, alto = pinataEl.clientHeight;
+        d.className = "dulce"; d.textContent = DULCES[i % DULCES.length]; pinataEl.appendChild(d);
         var fx = 6 + ((i * 7) % n + .5) / n * (w - 44), fy = alto - 34 - (i % 3) * 13, gr = (i * 83) % 360 - 180;
         var fin = "translate(" + fx + "px," + fy + "px) rotate(" + gr + "deg)"; d.style.transform = fin;
         if (!calma) d.animate([
@@ -2530,9 +2530,9 @@
       };
       var pegar = function (cx, cy, atino) {
         var ahora = Date.now(); if (rota || ahora - ultimoP < 260) return; ultimoP = ahora;
-        var r = pin.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
+        var r = pinataEl.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
         if (!calma) {
-          var palo = document.createElement("div"); palo.className = "pinata-palo"; palo.style.left = (x - 12) + "px"; palo.style.top = (y - 6) + "px"; pin.appendChild(palo);
+          var palo = document.createElement("div"); palo.className = "pinata-palo"; palo.style.left = (x - 12) + "px"; palo.style.top = (y - 6) + "px"; pinataEl.appendChild(palo);
           palo.animate([{ transform: "rotate(62deg)", opacity: 1 }, { transform: "rotate(14deg)", opacity: 1, offset: .35 }, { transform: "rotate(30deg)", opacity: 0 }], { duration: 330, easing: "ease-out" }).onfinish = function () { palo.remove(); };
         }
         if (!atino) { soplo(.18, 900, .12); grita("¡Uy, casi!"); return; }
@@ -2548,26 +2548,26 @@
         rota = true;
         var b = document.getElementById("pin-bola").getBoundingClientRect(), bx = b.left + b.width / 2, by = b.top + b.height / 2;
         document.getElementById("pin-cuerpo").style.display = "none";
-        soplo(.5, 420, .7); chispas(bx, by, 70, COLS_PINATA); pin.style.cursor = "default";
+        soplo(.5, 420, .7); chispas(bx, by, 70, COLS_PINATA); pinataEl.style.cursor = "default";
         for (var k = 0; k < 24; k++) tiraDulce(bx - r.left, by - r.top, k, 24);
         document.getElementById("pin-pista").textContent = "¡Rompiste la piñata! 🎉";
         setTimeout(function () {
-          if (!pin.isConnected) return;
-          if (info.juego) { juegoDulces(pin, mcn); return; }
+          if (!pinataEl.isConnected) return;
+          if (info.juego) { juegoDulces(pinataEl, mcn); return; }
           boop(); lluviaCorazones(); mcn.classList.remove("esperando");
           var rv = document.getElementById("pin-revelado"), pr = document.getElementById("pin-premio");
           if (rv) rv.classList.add("visible"); if (pr) pr.classList.add("visible");
-          (rv || pr || pin).scrollIntoView({ behavior: "smooth", block: "nearest" });
+          (rv || pr || pinataEl).scrollIntoView({ behavior: "smooth", block: "nearest" });
         }, 1500);
       };
       var directo = document.getElementById("pin-directo");
-      if (directo) directo.addEventListener("click", function () { if (rota) return; rota = true; juegoDulces(pin, mcn); });
-      pin.addEventListener("pointerdown", function (e) {
+      if (directo) directo.addEventListener("click", function () { if (rota) return; rota = true; juegoDulces(pinataEl, mcn); });
+      pinataEl.addEventListener("pointerdown", function (e) {
         if (rota) return;
         var c = document.getElementById("pin-bola").getBoundingClientRect(), dx = e.clientX - c.left - c.width / 2, dy = e.clientY - c.top - c.height / 2;
         pegar(e.clientX, e.clientY, Math.sqrt(dx * dx + dy * dy) < 100);
       });
-      pin.addEventListener("keydown", function (e) {
+      pinataEl.addEventListener("keydown", function (e) {
         if (rota || (e.key !== "Enter" && e.key !== " ")) return; e.preventDefault();
         var c = document.getElementById("pin-bola").getBoundingClientRect(); pegar(c.left + c.width / 2, c.top + c.height / 2, true);
       });
